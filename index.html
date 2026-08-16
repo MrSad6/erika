@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fénix Express - Tu paquete, nuestra misión. Servicio de paquetería rápido, seguro y confiable.">
+<title>Fénix Express | Tu paquete, nuestra misión</title>
+
+<style>
+:root{
+    --black:#050202;
+    --dark:#120503;
+    --red:#8d1607;
+    --orange:#ff4b00;
+    --gold:#ffbd3d;
+    --gold2:#ffd978;
+    --text:#f8eadf;
+    --muted:#c9aaa0;
+    --line:rgba(255,145,45,.28);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    color:var(--text);
+    background:
+        radial-gradient(circle at 50% 0%,#6e1b07 0%,#220604 30%,#080202 68%,#020101 100%);
+    min-height:100vh;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    width:700px;
+    height:700px;
+    left:50%;
+    top:-350px;
+    transform:translateX(-50%);
+    background:rgba(255,70,0,.22);
+    filter:blur(130px);
+    pointer-events:none;
+}
+
+a{text-decoration:none;color:inherit}
+
+.container{
+    width:min(1180px,92%);
+    margin:auto;
+}
+
+/* NAV */
+.nav{
+    position:relative;
+    z-index:10;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 0;
+}
+
+.logo-mini{
+    color:var(--gold2);
+    font-weight:900;
+    letter-spacing:2px;
+    font-size:18px;
+}
+
+.nav-links{
+    display:flex;
+    gap:10px;
+}
+
+.nav-links a{
+    padding:10px 15px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    color:#f3d8c9;
+    font-size:14px;
+    transition:.25s;
+}
+
+.nav-links a:hover{
+    background:rgba(255,90,0,.15);
+    border-color:rgba(255,189,61,.6);
+}
+
+/* HERO */
+.hero{
+    position:relative;
+    text-align:center;
+    padding:10px 0 55px;
+}
+
+.hero-image{
+    width:min(1000px,100%);
+    display:block;
+    margin:0 auto;
+    filter:
+        drop-shadow(0 0 18px rgba(255,75,0,.28))
+        drop-shadow(0 25px 55px rgba(0,0,0,.65));
+}
+
+.hero-copy{
+    max-width:720px;
+    margin:-30px auto 0;
+    position:relative;
+    z-index:2;
+}
+
+.hero-copy h1{
+    color:var(--gold2);
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(42px,7vw,76px);
+    letter-spacing:5px;
+    text-transform:uppercase;
+    text-shadow:
+        0 0 8px #ff9b18,
+        0 0 25px rgba(255,70,0,.65);
+}
+
+.hero-copy p{
+    margin:15px auto 25px;
+    color:#efd5c6;
+    line-height:1.7;
+    font-size:18px;
+}
+
+.cta{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:15px 28px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#ff6800,#a91d05);
+    border:1px solid rgba(255,213,100,.7);
+    box-shadow:0 8px 28px rgba(255,69,0,.28);
+    font-weight:800;
+    transition:.25s;
+}
+
+.cta:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 35px rgba(255,69,0,.42);
+}
+
+/* CARDS */
+.section{
+    padding:55px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:28px;
+}
+
+.section-title h2{
+    font-family:Georgia,"Times New Roman",serif;
+    color:var(--gold);
+    font-size:clamp(28px,4vw,40px);
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+.section-title p{
+    color:var(--muted);
+    margin-top:8px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.card{
+    background:
+        linear-gradient(145deg,rgba(61,12,4,.88),rgba(12,3,2,.95));
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:28px;
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.06),
+        0 14px 35px rgba(0,0,0,.35);
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(255,189,61,.6);
+    box-shadow:
+        0 18px 40px rgba(0,0,0,.5),
+        0 0 25px rgba(255,75,0,.12);
+}
+
+.icon{
+    width:54px;
+    height:54px;
+    display:grid;
+    place-items:center;
+    border-radius:14px;
+    background:rgba(255,75,0,.13);
+    border:1px solid rgba(255,145,45,.3);
+    font-size:28px;
+    margin-bottom:18px;
+}
+
+.card h3{
+    color:#ffb33a;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:21px;
+    margin-bottom:9px;
+}
+
+.card p{
+    color:#d7c0b6;
+    line-height:1.6;
+}
+
+/* CONTACT */
+.contact{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:20px;
+}
+
+.contact-panel{
+    background:linear-gradient(145deg,rgba(47,9,3,.9),rgba(8,2,1,.96));
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:30px;
+}
+
+.contact-panel h3{
+    color:var(--gold2);
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:26px;
+    margin-bottom:12px;
+}
+
+.contact-panel p{
+    color:#d7c0b6;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+.contact-buttons{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.contact-button{
+    padding:14px 16px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:rgba(255,75,0,.09);
+    text-align:center;
+    font-weight:700;
+    transition:.25s;
+}
+
+.contact-button:hover{
+    background:rgba(255,75,0,.2);
+    border-color:rgba(255,189,61,.6);
+}
+
+/* FOOTER */
+footer{
+    border-top:1px solid rgba(255,115,0,.2);
+    padding:25px 0 35px;
+    text-align:center;
+    color:#92766d;
+    font-size:13px;
+}
+
+/* MOBILE */
+@media(max-width:800px){
+    .nav-links{display:none}
+
+    .hero-copy{margin-top:-10px}
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .contact{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:520px){
+    .container{width:min(94%,1180px)}
+
+    .hero{
+        padding-top:0;
+    }
+
+    .hero-image{
+        width:115%;
+        max-width:none;
+        margin-left:-7.5%;
+    }
+
+    .hero-copy h1{
+        font-size:37px;
+        letter-spacing:3px;
+    }
+
+    .hero-copy p{
+        font-size:16px;
+    }
+
+    .contact-buttons{
+        grid-template-columns:1fr;
+    }
+
+    .card{
+        padding:22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="container nav">
+    <div class="logo-mini">🔥 FÉNIX EXPRESS</div>
+
+    <nav class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="container hero">
+    <img
+        src="fenix-express.png"
+        class="hero-image"
+        alt="Fénix Express, ave fénix entregando un paquete frente al planeta"
+    >
+
+    <div class="hero-copy">
+  <br><br><br><br>
+        <a class="cta" href="https://wa.me/1234567890" target="_blank" rel="noopener">
+            💬 Cotiza tu envío por WhatsApp
+        </a>
+    </div>
+</section>
+
+<section class="container section" id="servicios">
+    <div class="section-title">
+        <h2>Nuestros servicios</h2>
+        <p>Soluciones para que tus paquetes lleguen a su destino.</p>
+    </div>
+
+    <div class="cards">
+
+        <article class="card">
+            <div class="icon">📦</div>
+            <h3>Envíos nacionales</h3>
+            <p>
+                Transportamos tus paquetes de forma rápida y segura
+                dentro del país.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="icon">🌎</div>
+            <h3>Envíos internacionales</h3>
+            <p>
+                Lleva tus paquetes más lejos con una solución
+                pensada para tus necesidades.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="icon">🛡️</div>
+            <h3>Paquetería segura</h3>
+            <p>
+                Cuidamos cada envío durante el proceso para que
+                llegue en las mejores condiciones.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<section class="container section" id="contacto">
+
+    <div class="contact">
+
+        <div class="contact-panel">
+            <h3>¿Necesitas enviar un paquete?</h3>
+
+            <p>
+                Escríbenos para conocer precios, tiempos de entrega
+                y opciones disponibles para tu envío.
+            </p>
+
+            <a class="cta" href="https://wa.me/1234567890" target="_blank" rel="noopener">
+                💬 Hablar por WhatsApp
+            </a>
+        </div>
+
+        <div class="contact-panel">
+
+            <h3>Encuéntranos</h3>
+
+            <p>
+                También puedes visitarnos o comunicarte con nosotros
+                por nuestras redes sociales.
+            </p>
+
+            <div class="contact-buttons">
+
+                <a class="contact-button"
+                   href="https://instagram.com/"
+                   target="_blank"
+                   rel="noopener">
+                    📸 Instagram
+                </a>
+
+                <a class="contact-button"
+                   href="https://facebook.com/"
+                   target="_blank"
+                   rel="noopener">
+                    📘 Facebook
+                </a>
+
+                <a class="contact-button"
+                   href="https://maps.google.com/"
+                   target="_blank"
+                   rel="noopener">
+                    📍 Ubicación
+                </a>
+
+                <a class="contact-button"
+                   href="tel:+1234567890">
+                    📞 Llamar
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 Fénix Express · Tu paquete, nuestra misión
+    </div>
+</footer>
+
+</body>
+</html>
